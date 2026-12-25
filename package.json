@@ -1,0 +1,24 @@
+{
+  "name": "joinmdsi",
+  "version": "2.0.0",
+  "description": "MDSI — Medical Device Security and Integrity community website and event archive CMS",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "hash-password": "node -e \"import('./src/auth.js').then(m => m.cliHashPassword())\""
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "compression": "^1.8.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "multer": "^2.5.0",
+    "sharp": "^0.33.5"
+  }
+}

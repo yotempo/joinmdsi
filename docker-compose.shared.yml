@@ -1,0 +1,21 @@
+# Use this compose file on a shared VM (e.g. Oracle Cloud VM already running Nginx or Caddy on ports 80/443).
+# It binds MDSI safely to 127.0.0.1:8088 so your existing host reverse proxy can forward joinmdsi.org to it.
+
+services:
+  mdsi:
+    build: .
+    container_name: mdsi-web
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 8080
+      HOST: 0.0.0.0
+      TRUST_PROXY: "1"
+      DATA_DIR: /app/data
+    ports:
+      - "127.0.0.1:8088:8080"
+    volumes:
+      - ./data:/app/data
+    mem_limit: 512m

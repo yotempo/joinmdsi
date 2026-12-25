@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MDSI Organizer Studio — Past Events &amp; Media Manager</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B1324">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230B1324'/%3E%3Cg fill='none' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%23EDE8DF' d='M22 48V25C33 22.5 42 18.5 50 12.5C58 18.5 67 22.5 78 25V48M22 52V54.5C22 70 33 79 50 86.5C67 79 78 70 78 54.5V52H69.4L67.4 46L62.2 59.4L60.5 52M39.5 52L37.6 59.4L32.7 46L30.7 52H22'/%3E%3Cpath stroke='%23D2402F' d='M39.5 52L43.9 37.5L50 55L56.1 37.5L60.5 52'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/admin.css">
+</head>
+<body>
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <a class="admin-brand" href="/">
+        <svg viewBox="0 0 100 100" role="img" aria-label="MDSI logo">
+          <g fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="#EDE8DF" d="M22 48V25C33 22.5 42 18.5 50 12.5C58 18.5 67 22.5 78 25V48"/>
+            <path stroke="#EDE8DF" d="M22 52V54.5C22 70 33 79 50 86.5C67 79 78 70 78 54.5V52"/>
+            <path stroke="#EDE8DF" d="M22 52H30.7L32.7 46L37.6 59.4L39.5 52M60.5 52L62.2 59.4L67.4 46L69.4 52H78"/>
+            <path stroke="#D2402F" d="M39.5 52L43.9 37.5L50 55L56.1 37.5L60.5 52"/>
+          </g>
+        </svg>
+        <span>
+          <span class="admin-brand-title">MDSI ORGANIZER STUDIO</span>
+          <span class="admin-brand-sub">Medical Device Safety and Integrity</span>
+        </span>
+      </a>
+
+      <div class="admin-header-actions">
+        <a class="btn btn-dark-ghost btn-sm" href="/">View Public Site &rarr;</a>
+        <button id="logout-btn" class="btn btn-primary btn-sm" type="button" hidden>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN VIEW -->
+  <main id="login-view" class="login-shell">
+    <section class="login-card" aria-labelledby="login-heading">
+      <h1 id="login-heading">Organizer Sign In</h1>
+      <p>Manage past event recaps, upload event photography, publish research reports, and export subscribers.</p>
+      <form id="login-form" class="form-stack">
+        <div class="field">
+          <label for="login-username">Username</label>
+          <input id="login-username" name="username" type="text" value="admin" required autocomplete="username" autofocus>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" required autocomplete="current-password">
+        </div>
+        <div id="login-error" class="alert-box is-error" hidden role="alert"></div>
+        <button id="login-submit" class="btn btn-primary" type="submit">Sign In</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- AUTHENTICATED WORKSPACE -->
+  <main id="workspace-view" class="workspace" hidden>
+    <div class="tabs-bar" role="tablist" aria-label="Organizer sections">
+      <button class="tab-btn" type="button" role="tab" data-tab="events" aria-selected="true">Past Events &amp; Photos</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="publications" aria-selected="false">Research &amp; Reports</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="subscribers" aria-selected="false">
+        Email Subscribers <span id="subscribers-badge" class="badge-count" hidden>0</span>
+      </button>
+      <button class="tab-btn" type="button" role="tab" data-tab="submissions" aria-selected="false">
+        Community Proposals <span id="sub-badge" class="badge-count" hidden>0</span>
+      </button>
+      <button class="tab-btn" type="button" role="tab" data-tab="settings" aria-selected="false">Site Links &amp; Banner</button>
+    </div>
+
+    <!-- TAB 1: EVENTS & PHOTOS -->
+    <section id="tab-events" class="events-studio">
+      <aside class="panel">
+        <div class="panel-head">
+          <h2>Events</h2>
+          <button id="new-event-btn" class="btn btn-primary btn-sm" type="button">+ New Event</button>
+        </div>
+        <div id="admin-event-list" class="event-list"></div>
+      </aside>
+
+      <div class="form-stack">
+        <section class="panel">
+          <div class="panel-head">
+            <h2 id="editor-heading">Create Event</h2>
+            <div style="display:flex;gap:8px;">
+              <button id="delete-event-btn" class="btn btn-danger btn-sm" type="button" hidden>Delete Event</button>
+              <button id="save-event-btn" class="btn btn-primary btn-sm" type="submit" form="event-form">Save Event</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <form id="event-form" class="form-stack">
+              <div class="grid-2">
+                <div class="field">
+                  <label for="ev-title">Event Title *</label>
+                  <input id="ev-title" name="title" type="text" required placeholder="e.g., Silicon Valley Medtech Threat Briefing">
+                </div>
+                <div class="field">
+                  <label for="ev-slug">URL Slug (auto-generated if blank)</label>
+                  <input id="ev-slug" name="slug" type="text" placeholder="e.g., medtech-fireside-oct-2026">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="ev-subtitle">Subtitle / Deck</label>
+                <input id="ev-subtitle" name="subtitle" type="text" placeholder="One-sentence editorial deck shown under the title">
+              </div>
+
+              <div class="grid-3">
+                <div class="field">
+                  <label for="ev-date">Event Date *</label>
+                  <input id="ev-date" name="event_date" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="ev-location">Location *</label>
+                  <input id="ev-location" name="location" type="text" required placeholder="Sunnyvale, CA · Hosted at Google">
+                </div>
+                <div class="field">
+                  <label for="ev-format">Format</label>
+                  <input id="ev-format" name="format" type="text" placeholder="Medtech Fireside, Inaugural Forum, Webinar">
+                </div>
+              </div>
+
+              <div class="grid-3">
+                <div class="field">
+                  <label for="ev-attendees">Attendees (optional)</label>
+                  <input id="ev-attendees" name="attendee_count" type="number" min="0" value="0">
+                </div>
+                <div class="field">
+                  <label for="ev-status">Visibility</label>
+                  <select id="ev-status" name="status">
+                    <option value="published">Published (Live on site)</option>
+                    <option value="draft">Draft (Hidden pending board review)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Featured Spotlight</label>
+                  <div class="checkbox-row">
+                    <label class="checkbox-label">
+                      <input id="ev-featured" type="checkbox" name="is_featured">
+                      Pin as hero spotlight
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Focus Areas (Tags)</label>
+                <div class="checkbox-row" id="ev-tags-group">
+                  <label class="checkbox-label"><input type="checkbox" value="Regulatory"> Regulatory</label>
+                  <label class="checkbox-label"><input type="checkbox" value="Quality"> Quality</label>
+                  <label class="checkbox-label"><input type="checkbox" value="Product Security"> Product Security</label>
+                  <label class="checkbox-label"><input type="checkbox" value="Fireside"> Fireside</label>
+                  <label class="checkbox-label"><input type="checkbox" value="Webinar"> Webinar</label>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="ev-summary">Card Summary *</label>
+                <span class="hint">2–3 concise sentences displayed on the Past Events archive card.</span>
+                <textarea id="ev-summary" name="summary" required></textarea>
+              </div>
+
+              <div class="field">
+                <label for="ev-recap">Full Event Recap</label>
+                <span class="hint">Separate paragraphs with a blank line. Remember off-the-record policy for closed-room sessions.</span>
+                <textarea id="ev-recap" name="recap_markdown" style="min-height:170px;"></textarea>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="ev-takeaways">Key Takeaways (one per line)</label>
+                  <textarea id="ev-takeaways" name="takeaways" placeholder="Key takeaway 1...&#10;Key takeaway 2..."></textarea>
+                </div>
+                <div class="field">
+                  <label for="ev-speakers">Speakers (one per line: Name | Role | Org)</label>
+                  <textarea id="ev-speakers" name="speakers" placeholder="Immanuel Chavoya | President | MDSI"></textarea>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="ev-luma">Luma Event URL (optional)</label>
+                  <input id="ev-luma" name="luma_url" type="url" placeholder="https://luma.com/mdsi">
+                </div>
+                <div class="field">
+                  <label for="ev-linkedin">LinkedIn Recap Post URL (optional)</label>
+                  <input id="ev-linkedin" name="linkedin_url" type="url" placeholder="https://www.linkedin.com/company/joinmdsi">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="ev-resources">Referenced Resources (one per line: Label | https://url)</label>
+                <textarea id="ev-resources" name="resources" style="min-height:70px;" placeholder="FDA Cybersecurity Final Guidance | https://www.fda.gov/..."></textarea>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- PHOTO GALLERY MANAGER -->
+        <section id="photo-manager-panel" class="panel" hidden>
+          <div class="panel-head">
+            <h2>Event Photo Gallery</h2>
+            <div style="display:flex;align-items:center;gap:14px;">
+              <label class="checkbox-label" style="font-size:0.8rem;">
+                <input id="photo-auto-enhance" type="checkbox" checked>
+                MDSI Editorial Color Grade
+              </label>
+              <span id="photo-count-label" style="font-family:var(--font-mono);font-size:0.8rem;color:var(--ink-500);">0 photos</span>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="photo-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload event photographs">
+              <strong>Drop event photos here or click to select</strong>
+              <p style="margin:6px 0 0;font-size:0.84rem;color:var(--ink-600);">
+                JPG, PNG, WebP, or AVIF &middot; Up to 20 files per batch &middot; Auto-optimized to WebP with EXIF GPS stripped (per off-the-record policy, screen slides before publishing)
+              </p>
+              <input id="photo-file-input" type="file" accept="image/*" multiple hidden>
+            </div>
+            <div id="photo-admin-grid" class="photo-admin-grid"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- TAB 2: PUBLICATIONS & REPORTS -->
+    <section id="tab-publications" class="panel" hidden>
+      <div class="panel-head">
+        <h2>MDSI Research &amp; Data Reports</h2>
+      </div>
+      <div class="panel-body">
+        <div id="publications-admin-list" class="submission-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EMAIL SUBSCRIBERS -->
+    <section id="tab-subscribers" class="panel" hidden>
+      <div class="panel-head">
+        <h2>Privacy-First Email Subscribers</h2>
+        <a class="btn btn-navy btn-sm" href="/api/admin/subscribers.csv" download>Export CSV &darr;</a>
+      </div>
+      <div class="panel-body">
+        <div id="subscribers-admin-list" class="submission-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SUBMISSIONS -->
+    <section id="tab-submissions" class="panel" hidden>
+      <div class="panel-head">
+        <h2>Speaker, Host, Topic &amp; Sponsor Inquiries</h2>
+      </div>
+      <div class="panel-body">
+        <div id="submissions-list" class="submission-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SITE SETTINGS -->
+    <section id="tab-settings" class="panel" hidden>
+      <div class="panel-head">
+        <h2>Community Links &amp; Announcement Banner</h2>
+        <button class="btn btn-primary btn-sm" type="submit" form="settings-form">Save Settings</button>
+      </div>
+      <div class="panel-body">
+        <form id="settings-form" class="form-stack" style="max-width:640px;">
+          <div class="field">
+            <label for="set-luma">Luma Calendar URL</label>
+            <input id="set-luma" name="luma_url" type="url" required>
+          </div>
+          <div class="field">
+            <label for="set-linkedin">LinkedIn Company URL</label>
+            <input id="set-linkedin" name="linkedin_url" type="url" required>
+          </div>
+          <div class="field">
+            <label for="set-location">Location Label</label>
+            <input id="set-location" name="location_label" type="text" placeholder="Silicon Valley">
+          </div>
+          <div class="field">
+            <label for="set-banner">Top Announcement Banner (leave empty to hide)</label>
+            <span class="hint">Great for highlighting an open Luma RSVP, e.g. "Next MDSI Roundtable — Nov 18 in Palo Alto"</span>
+            <input id="set-banner" name="hero_announcement" type="text" placeholder="Leave blank when no active announcement">
+          </div>
+          <div class="field">
+            <label for="set-banner-url">Announcement Link URL</label>
+            <input id="set-banner-url" name="hero_announcement_url" type="url" placeholder="https://luma.com/mdsi">
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="admin-toast" class="toast" hidden role="status" aria-live="polite"></div>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

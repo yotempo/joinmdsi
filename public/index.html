@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MDSI — Medical Device Safety and Integrity</title>
+  <meta name="description" content="Medical Device Safety and Integrity (MDSI) is a California nonprofit, practitioner-led community advancing medical device safety, security, integrity, and quality through off-the-record events, public-record data research, and open tooling.">
+  <meta name="theme-color" content="#0B1324">
+  <link rel="canonical" href="https://joinmdsi.org/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://joinmdsi.org/">
+  <meta property="og:title" content="MDSI — Medical Device Safety and Integrity">
+  <meta property="og:description" content="Where regulatory, quality, and product security meet in medtech. A free, practitioner-led California nonprofit built by the people who keep connected medical devices safe.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Preserved original MDSI shield + ECG favicon -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230B1324'/%3E%3Cg fill='none' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%23EDE8DF' d='M22 48V25C33 22.5 42 18.5 50 12.5C58 18.5 67 22.5 78 25V48M22 52V54.5C22 70 33 79 50 86.5C67 79 78 70 78 54.5V52H69.4L67.4 46L62.2 59.4L60.5 52M39.5 52L37.6 59.4L32.7 46L30.7 52H22'/%3E%3Cpath stroke='%23D2402F' d='M39.5 52L43.9 37.5L50 55L56.1 37.5L60.5 52'/%3E%3C/g%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div id="announcement-bar" class="announcement-bar" hidden>
+    <div class="announcement-inner">
+      <span id="announcement-text"></span>
+      <a id="announcement-link" href="https://luma.com/mdsi" target="_blank" rel="noopener noreferrer">View on Luma &rarr;</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="/" aria-label="MDSI — Medical Device Safety and Integrity home">
+        <!-- Exact preserved MDSI logo -->
+        <svg class="brand-logo" viewBox="0 0 100 100" role="img" aria-hidden="true">
+          <g fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="#EDE8DF" d="M22 48V25C33 22.5 42 18.5 50 12.5C58 18.5 67 22.5 78 25V48"/>
+            <path stroke="#EDE8DF" d="M22 52V54.5C22 70 33 79 50 86.5C67 79 78 70 78 54.5V52"/>
+            <path stroke="#EDE8DF" d="M22 52H30.7L32.7 46L37.6 59.4L39.5 52M60.5 52L62.2 59.4L67.4 46L69.4 52H78"/>
+            <path stroke="#D2402F" d="M39.5 52L43.9 37.5L50 55L56.1 37.5L60.5 52"/>
+          </g>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-acronym">MDSI</span>
+          <span class="brand-fullname">Medical Device Safety and Integrity</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#events">Past Events</a>
+        <a href="#research">Research</a>
+        <a href="#focus-areas">Mission</a>
+        <a href="#about">Governance</a>
+        <a href="#community">Get Involved</a>
+      </nav>
+
+      <div class="header-actions">
+        <a id="nav-linkedin" class="icon-link" href="https://www.linkedin.com/company/joinmdsi" target="_blank" rel="noopener noreferrer" aria-label="Follow MDSI on LinkedIn" title="Follow MDSI on LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.8v1.5h.06c.53-1 1.83-1.8 3.77-1.8 4.03 0 4.37 2.35 4.37 5.4v5.9h-4v-5.2c0-1.25-.03-2.85-1.74-2.85-1.75 0-2.01 1.36-2.01 2.76v5.29h-4v-11z"/></svg>
+        </a>
+        <a id="nav-luma" class="btn btn-primary btn-sm" href="https://luma.com/mdsi" target="_blank" rel="noopener noreferrer">
+          Upcoming Events
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+        <button id="open-mobile-nav" class="mobile-menu-btn" type="button" aria-label="Open menu" aria-controls="mobile-nav-dialog">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-brand-line">
+            <svg class="hero-logo-mark" viewBox="0 0 100 100" role="img" aria-label="MDSI logo">
+              <g fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                <path stroke="#EDE8DF" d="M22 48V25C33 22.5 42 18.5 50 12.5C58 18.5 67 22.5 78 25V48"/>
+                <path stroke="#EDE8DF" d="M22 52V54.5C22 70 33 79 50 86.5C67 79 78 70 78 54.5V52"/>
+                <path stroke="#EDE8DF" d="M22 52H30.7L32.7 46L37.6 59.4L39.5 52M60.5 52L62.2 59.4L67.4 46L69.4 52H78"/>
+                <path stroke="#D2402F" d="M39.5 52L43.9 37.5L50 55L56.1 37.5L60.5 52"/>
+              </g>
+            </svg>
+            <div class="hero-eyebrow">
+              <strong>MDSI</strong>
+              Medical Device Safety and Integrity
+            </div>
+          </div>
+
+          <h1 id="hero-heading">
+            Where regulatory, quality, and <span class="accent">product security</span> meet in medtech.
+          </h1>
+
+          <p class="hero-lede">
+            A free, practitioner-led California nonprofit for the people who build and defend connected medical devices. Starting in Silicon Valley—from MedTech Top 100 leaders to emerging startups—grounded in patient safety, not compliance theater.
+          </p>
+
+          <div class="hero-cta-group">
+            <a id="hero-luma-link" class="action-tile action-tile-primary" href="https://luma.com/mdsi" target="_blank" rel="noopener noreferrer">
+              <span class="action-tile-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
+              </span>
+              <span class="action-tile-text">
+                <span class="action-tile-title">Upcoming events</span>
+                <span class="action-tile-sub">Request a seat on Luma</span>
+              </span>
+            </a>
+
+            <a id="hero-linkedin-link" class="action-tile action-tile-secondary" href="https://www.linkedin.com/company/joinmdsi" target="_blank" rel="noopener noreferrer">
+              <span class="action-tile-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.8v1.5h.06c.53-1 1.83-1.8 3.77-1.8 4.03 0 4.37 2.35 4.37 5.4v5.9h-4v-5.2c0-1.25-.03-2.85-1.74-2.85-1.75 0-2.01 1.36-2.01 2.76v5.29h-4v-11z"/></svg>
+              </span>
+              <span class="action-tile-text">
+                <span class="action-tile-title">Follow on LinkedIn</span>
+                <span class="action-tile-sub">News, speakers &amp; recaps</span>
+              </span>
+            </a>
+          </div>
+
+          <a class="hero-sublink" href="#events">
+            Browse past event recaps and photography
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </a>
+        </div>
+
+        <aside id="hero-spotlight" class="hero-spotlight" aria-label="Latest past event highlight">
+          <div class="hero-spotlight-media">
+            <img id="hero-spotlight-img" src="/seed-media/fireside-2026-10-29/02-packed-room-briefing-full.webp" alt="Packed auditorium of Silicon Valley medtech security, regulatory, and quality practitioners at Google Sunnyvale" width="1600" height="900" fetchpriority="high">
+            <span class="hero-spotlight-badge">Latest Gathering</span>
+          </div>
+          <div class="hero-spotlight-body">
+            <div id="hero-spotlight-meta" class="hero-spotlight-meta">
+              <span>Oct 29, 2026</span>
+              <span>Sunnyvale, CA</span>
+            </div>
+            <h2 id="hero-spotlight-title" class="hero-spotlight-title">Silicon Valley Medtech Threat Briefing: ShinyHunters Postmortem</h2>
+            <div class="hero-spotlight-footer">
+              <span id="hero-spotlight-count" class="hero-spotlight-count">9 photos &middot; Field notes</span>
+              <button id="hero-spotlight-btn" class="hero-spotlight-btn" type="button">
+                View recap &amp; gallery &rarr;
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="hero-strip">
+        <div class="container hero-strip-inner">
+          <div class="hero-pillars-inline" aria-label="Core focus areas">
+            <span>Regulatory</span>
+            <span>Quality</span>
+            <span>Product Security</span>
+          </div>
+          <div id="hero-stats-label">Silicon Valley &middot; California Nonprofit &middot; Off the Record</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAST EVENTS & PHOTO ARCHIVE -->
+    <section id="events" class="section section-paper" aria-labelledby="events-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Event Archive</p>
+            <h2 id="events-heading" class="section-title">Past events, recaps &amp; photography</h2>
+            <p class="section-desc">
+              Curated room photography, approved summaries, and speaker perspectives from MDSI’s Medtech Fireside series and forums. Sessions run off the record so practitioners can speak candidly.
+            </p>
+          </div>
+          <div id="archive-summary-stat" class="event-meta-row" aria-live="polite"></div>
+        </div>
+
+        <div class="archive-controls" role="region" aria-label="Filter past events">
+          <div id="tag-filter-bar" class="filter-pills" role="group" aria-label="Filter by focus area">
+            <button class="filter-btn" type="button" data-tag="" aria-pressed="true">All Topics</button>
+            <button class="filter-btn" type="button" data-tag="Regulatory" aria-pressed="false">Regulatory</button>
+            <button class="filter-btn" type="button" data-tag="Quality" aria-pressed="false">Quality</button>
+            <button class="filter-btn" type="button" data-tag="Product Security" aria-pressed="false">Product Security</button>
+          </div>
+
+          <div class="archive-search-wrap">
+            <label for="year-filter" class="visually-hidden">Filter by year</label>
+            <select id="year-filter" class="archive-select" aria-label="Filter by year">
+              <option value="">All Years</option>
+            </select>
+            <label for="event-search" class="visually-hidden">Search past events</label>
+            <input id="event-search" class="archive-search" type="search" placeholder="Search topics, speakers…">
+          </div>
+        </div>
+
+        <div id="featured-event-slot"></div>
+        <div id="events-grid" class="events-grid" aria-live="polite"></div>
+        <div id="events-empty" class="empty-state" hidden>
+          <p><strong>No past events match your current filter.</strong></p>
+          <button id="reset-filters-btn" class="btn btn-light-outline btn-sm" type="button">Clear filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH & PUBLICATIONS -->
+    <section id="research" class="section section-white" aria-labelledby="research-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">MDSI Research</p>
+            <h2 id="research-heading" class="section-title">Public-record medtech security research</h2>
+            <p class="section-desc">
+              Independent annual data briefs and reports built strictly from public FDA recall, 510(k) clearance, and CISA medical advisory records—published with transparent counting rules and reproducible queries.
+            </p>
+          </div>
+          <a class="btn btn-light-outline btn-sm" href="#updates">Get notified on release &rarr;</a>
+        </div>
+
+        <div id="publications-grid" class="publications-grid"></div>
+      </div>
+    </section>
+
+    <!-- FOCUS AREAS & OPERATING PRINCIPLES -->
+    <section id="focus-areas" class="section section-paper" aria-labelledby="focus-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Why We’re Here</p>
+            <h2 id="focus-heading" class="section-title">Patient safety is the calling—not compliance theater</h2>
+            <p class="section-desc">
+              Human harm is the highest level of risk. MDSI brings three disciplines into one accountable room—outside vendor sales funnels, outside static guidance PDFs, where real trade-offs get named.
+            </p>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-col">
+            <div class="pillar-num">01 / REGULATORY</div>
+            <h3>Premarket &amp; Global Readiness</h3>
+            <p>
+              Candid exchange on navigating FDA Section 524B, Q-Submissions, RTA prevention, and AI/SaMD Predetermined Change Control Plans without sacrificing clinical timelines.
+            </p>
+            <ul class="pillar-topics">
+              <li>FDA Section 524B, eSTAR &amp; 15-day acceptance review readiness</li>
+              <li>PCCP boundaries for AI-enabled and connected devices</li>
+              <li>Postmarket reportability &amp; coordinated vulnerability disclosure</li>
+            </ul>
+          </article>
+
+          <article class="pillar-col">
+            <div class="pillar-num">02 / QUALITY</div>
+            <h3>QMSR, Design Controls &amp; Safety</h3>
+            <p>
+              Aligning cybersecurity risk with clinical harm and Design History File rigor so security mitigations move smoothly through QMS change control and CAPA decisions.
+            </p>
+            <ul class="pillar-topics">
+              <li>QMSR, ISO 13485 &amp; ISO 14971 safety-security traceability</li>
+              <li>Document control for AI-assisted engineering &amp; filing workflows</li>
+              <li>Clear handoffs between CVE triage, file notes, and CAPA</li>
+            </ul>
+          </article>
+
+          <article class="pillar-col">
+            <div class="pillar-num">03 / PRODUCT SECURITY</div>
+            <h3>Architecture, Threat &amp; Tech Drops</h3>
+            <p>
+              Practitioner-built engineering discussion, threat briefings, and open Silicon Valley Tech Drops—usable tools built for regulatory, quality, and security teams alike.
+            </p>
+            <ul class="pillar-topics">
+              <li>Threat modeling harnesses &amp; SBOM vulnerability monitoring</li>
+              <li>Real-world postmortems, initial access &amp; incident readiness</li>
+              <li>Monthly webinars &amp; quarterly third-Thursday in-person sessions</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="principles-bar" aria-label="MDSI operating principles">
+          <div class="principle-item">
+            <strong>Free, always</strong>
+            <span>No paywall between practitioners and the knowledge that keeps patients safe.</span>
+          </div>
+          <div class="principle-item">
+            <strong>Practitioner-led</strong>
+            <span>Built and governed by the people doing the work—never a vendor lead funnel.</span>
+          </div>
+          <div class="principle-item">
+            <strong>Candid by design</strong>
+            <span>Closed-room, unrecorded Chatham House Rule forums for honest lessons learned.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOVERNANCE & LEADERSHIP -->
+    <section id="about" class="section section-white" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Governance &amp; Team</p>
+            <h2 id="about-heading" class="section-title">Independent California nonprofit stewardship</h2>
+            <p class="section-desc">
+              Medical Device Safety and Integrity is incorporated as a California Nonprofit Public Benefit Corporation (IRS 501(c)(3) determination pending), led by an unpaid founding board and practitioner organizing circle.
+            </p>
+          </div>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card">
+            <div class="team-role">President &amp; Founding Director</div>
+            <h3>Immanuel Chavoya</h3>
+            <p>Leads MDSI strategy, Medtech Fireside programming, and cross-functional industry engagement.</p>
+          </article>
+          <article class="team-card">
+            <div class="team-role">Treasurer &amp; Founding Director</div>
+            <h3>Ruben Sarino</h3>
+            <p>Oversees nonprofit financial stewardship, compliance governance, and community operations.</p>
+          </article>
+          <article class="team-card">
+            <div class="team-role">Secretary &amp; Founding Director</div>
+            <h3>Hengyu Cheng</h3>
+            <p>Stewards corporate records, technology platform infrastructure, and research verification.</p>
+          </article>
+        </div>
+
+        <div class="advisors-strip">
+          <div>
+            <span class="advisors-label">Advisory Directors</span>
+            <span class="advisors-names">Daisy Nini &middot; George J. Marcel</span>
+          </div>
+          <div>
+            <span class="advisors-label">Organizing Circle</span>
+            <span class="advisors-names">Daniel Chu &middot; Huy Ma</span>
+          </div>
+          <div>
+            <span class="advisors-label">Independence Standard</span>
+            <span class="advisors-names">Speakers speak in educational capacity; sponsors acknowledged neutrally without endorsement or attendee list sharing.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMUNITY & PRIVACY-FIRST EMAIL UPDATES -->
+    <section id="community" class="section section-navy" aria-labelledby="community-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Get Involved</p>
+            <h2 id="community-heading" class="section-title">Join the community &amp; shape what gets built</h2>
+            <p class="section-desc">
+              We run quarterly in-person gatherings in Silicon Valley alongside monthly webinars anchored on third Thursdays. Join via Luma, follow recaps on LinkedIn, or subscribe directly for updates.
+            </p>
+          </div>
+        </div>
+
+        <div class="community-grid">
+          <article class="community-card">
+            <div>
+              <div class="community-card-label">01 / Events &amp; Webinars</div>
+              <h3>Request a Seat on Luma</h3>
+              <p>
+                RSVP for upcoming 2027 Medtech Fireside sessions and monthly practitioner webinars. In-person rooms are approval-based to keep discussion candid.
+              </p>
+            </div>
+            <div>
+              <a id="community-luma-link" class="btn btn-primary" href="https://luma.com/mdsi" target="_blank" rel="noopener noreferrer">
+                Explore Luma Calendar &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article class="community-card">
+            <div>
+              <div class="community-card-label">02 / Updates &amp; Recaps</div>
+              <h3>Follow MDSI on LinkedIn</h3>
+              <p>
+                Follow speaker announcements, curated public event photography, regulatory data insights, and community discussions between gatherings.
+              </p>
+            </div>
+            <div>
+              <a id="community-linkedin-link" class="btn btn-dark-outline" href="https://www.linkedin.com/company/joinmdsi" target="_blank" rel="noopener noreferrer">
+                Follow on LinkedIn &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article class="community-card">
+            <div>
+              <div class="community-card-label">03 / Speak, Host or Support</div>
+              <h3>Contribute to MDSI</h3>
+              <p>
+                Have a case study practitioners need to hear, a Silicon Valley venue that can host a session, or interest in neutrally supporting a nonprofit gathering?
+              </p>
+            </div>
+            <div>
+              <button id="open-proposal-btn" class="btn btn-dark-outline" type="button">
+                Submit a Proposal &rarr;
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- PRIVACY-FIRST EMAIL SIGNUP -->
+        <div id="updates" class="updates-box">
+          <div class="updates-intro">
+            <p class="section-kicker">Stay Informed</p>
+            <h3>Get MDSI Event &amp; Research Notices</h3>
+            <p>
+              Choose exactly what you want to hear about. We never sell, rent, or share subscriber emails with sponsors or third parties, and every email includes one-click unsubscribe.
+            </p>
+          </div>
+
+          <form id="subscribe-form" class="updates-form" novalidate>
+            <input type="text" name="website_hp" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
+            <div class="updates-inputs">
+              <div class="field-dark">
+                <label for="sub-email">Email address *</label>
+                <input id="sub-email" name="email" type="email" required autocomplete="email" placeholder="you@organization.com">
+              </div>
+              <div class="field-dark">
+                <label for="sub-org">Organization (optional)</label>
+                <input id="sub-org" name="organization" type="text" autocomplete="organization" placeholder="MedTech Co / Hospital / Startup">
+              </div>
+            </div>
+
+            <div class="updates-checks" role="group" aria-label="Subscription preferences">
+              <label class="dark-checkbox">
+                <input id="sub-events" type="checkbox" name="opt_in_events">
+                <span>Notify me about upcoming MDSI events &amp; monthly webinars</span>
+              </label>
+              <label class="dark-checkbox">
+                <input id="sub-research" type="checkbox" name="opt_in_research">
+                <span>Notify me when MDSI Data Briefs &amp; the Annual Security Data Report publish</span>
+              </label>
+            </div>
+
+            <div class="updates-submit-row">
+              <p class="privacy-micro">
+                Collected solely by Medical Device Safety and Integrity (MDSI) to send your selected updates. Request deletion anytime.
+              </p>
+              <button id="sub-submit-btn" class="btn btn-primary" type="submit">Subscribe</button>
+            </div>
+            <div id="subscribe-feedback" class="form-feedback" hidden role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand-lockup" href="/">
+            <svg class="brand-logo" viewBox="0 0 100 100" role="img" aria-hidden="true">
+              <g fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                <path stroke="#EDE8DF" d="M22 48V25C33 22.5 42 18.5 50 12.5C58 18.5 67 22.5 78 25V48"/>
+                <path stroke="#EDE8DF" d="M22 52V54.5C22 70 33 79 50 86.5C67 79 78 70 78 54.5V52"/>
+                <path stroke="#EDE8DF" d="M22 52H30.7L32.7 46L37.6 59.4L39.5 52M60.5 52L62.2 59.4L67.4 46L69.4 52H78"/>
+                <path stroke="#D2402F" d="M39.5 52L43.9 37.5L50 55L56.1 37.5L60.5 52"/>
+              </g>
+            </svg>
+            <span class="brand-text">
+              <span class="brand-acronym">MDSI</span>
+              <span class="brand-fullname">Medical Device Safety and Integrity</span>
+            </span>
+          </a>
+          <p>
+            A California Nonprofit Public Benefit Corporation (501(c)(3) status pending) advancing education, research, and candid knowledge sharing in medical device safety, security, integrity, and quality.
+          </p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#events">Past Events</a>
+          <a href="#research">Research</a>
+          <a href="#about">Governance</a>
+          <a id="footer-luma" href="https://luma.com/mdsi" target="_blank" rel="noopener noreferrer">Luma Events</a>
+          <a id="footer-linkedin" href="https://www.linkedin.com/company/joinmdsi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="/admin">Organizer Portal</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Medical Device Safety and Integrity (MDSI) &middot; Silicon Valley, California</span>
+        <span>joinmdsi.org</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- EVENT RECAP & GALLERY MODAL (Native <dialog> per Modern Web Guidance) -->
+  <dialog id="event-modal" class="modal-dialog" closedby="any" aria-labelledby="event-modal-title">
+    <div class="modal-header">
+      <div>
+        <div id="event-modal-meta" class="hero-spotlight-meta"></div>
+        <h1 id="event-modal-title">Event Recap</h1>
+      </div>
+      <form method="dialog">
+        <button class="modal-close-btn" type="submit" aria-label="Close event recap" autofocus>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </form>
+    </div>
+    <div id="event-modal-body" class="modal-body"></div>
+  </dialog>
+
+  <!-- FULLSCREEN PHOTO LIGHTBOX (Native <dialog>) -->
+  <dialog id="lightbox-dialog" class="lightbox-dialog" closedby="any" aria-label="Event photograph viewer">
+    <div class="lightbox-bar">
+      <span id="lightbox-counter" class="lightbox-counter">01 / 01</span>
+      <form method="dialog">
+        <button class="modal-close-btn" type="submit" aria-label="Close photograph viewer" autofocus>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </form>
+    </div>
+    <div class="lightbox-stage">
+      <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photograph">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <img id="lightbox-img" src="" alt="">
+      <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="Next photograph">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+    <div class="lightbox-caption">
+      <span id="lightbox-caption-text"></span>
+      <a id="lightbox-download" class="btn btn-dark-outline btn-sm" href="#" download>Download</a>
+    </div>
+  </dialog>
+
+  <!-- COMMUNITY PROPOSAL MODAL -->
+  <dialog id="proposal-dialog" class="modal-dialog form-dialog" closedby="any" aria-labelledby="proposal-title">
+    <div class="modal-header">
+      <div>
+        <div class="hero-spotlight-meta"><span>Community Contribution</span></div>
+        <h1 id="proposal-title">Speak, Host, or Support MDSI</h1>
+      </div>
+      <form method="dialog">
+        <button class="modal-close-btn" type="submit" aria-label="Close proposal form">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </form>
+    </div>
+    <div class="modal-body">
+      <form id="proposal-form" class="form-grid" novalidate>
+        <input type="text" name="website_hp" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
+
+        <div class="field">
+          <label for="prop-kind">How would you like to contribute?</label>
+          <select id="prop-kind" name="kind" required>
+            <option value="speaker">Propose a talk or panel perspective</option>
+            <option value="host">Offer a Silicon Valley venue to host a gathering</option>
+            <option value="topic">Suggest a future discussion or Tech Drop topic</option>
+            <option value="sponsor">Inquire about nonprofit event sponsorship</option>
+          </select>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="prop-name">Full name</label>
+            <input id="prop-name" name="name" type="text" required minlength="2" autocomplete="name" data-error="prop-name-err" autofocus>
+            <div id="prop-name-err" class="error-msg">Please enter your full name.</div>
+          </div>
+
+          <div class="field">
+            <label for="prop-email">Work or personal email</label>
+            <span id="prop-email-hint" class="hint">Format: name@company.com</span>
+            <input id="prop-email" name="email" type="email" required autocomplete="email" aria-describedby="prop-email-hint" data-error="prop-email-err">
+            <div id="prop-email-err" class="error-msg">Please enter a valid email address.</div>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="prop-org">Organization (optional)</label>
+            <input id="prop-org" name="organization" type="text" autocomplete="organization">
+          </div>
+
+          <div class="field">
+            <label for="prop-role">Role / Title (optional)</label>
+            <input id="prop-role" name="role_title" type="text" autocomplete="organization-title">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="prop-linkedin">LinkedIn profile URL (optional)</label>
+          <span id="prop-li-hint" class="hint">Format: https://linkedin.com/in/your-handle</span>
+          <input id="prop-linkedin" name="linkedin_url" type="url" aria-describedby="prop-li-hint" data-error="prop-li-err">
+          <div id="prop-li-err" class="error-msg">Please enter a valid https:// URL.</div>
+        </div>
+
+        <div class="field">
+          <label for="prop-message">Details</label>
+          <span id="prop-msg-hint" class="hint">Share your proposed talk angle, venue capacity, or inquiry (at least 10 characters).</span>
+          <textarea id="prop-message" name="message" required minlength="10" aria-describedby="prop-msg-hint" data-error="prop-msg-err"></textarea>
+          <div id="prop-msg-err" class="error-msg">Please share at least 10 characters of context.</div>
+        </div>
+
+        <div id="proposal-feedback" class="form-feedback" hidden role="status"></div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button id="proposal-cancel-btn" class="btn btn-light-outline" type="button">Cancel</button>
+          <button id="proposal-submit-btn" class="btn btn-primary" type="submit">Send to Organizers</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" closedby="any" aria-label="Mobile navigation">
+    <div style="display:flex; align-items:center; justify-content:space-between;">
+      <span class="brand-acronym">MDSI</span>
+      <form method="dialog">
+        <button class="modal-close-btn" type="submit" aria-label="Close navigation menu" autofocus>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </form>
+    </div>
+    <nav class="mobile-nav-links" aria-label="Mobile menu links">
+      <a href="#events" data-close-drawer>Past Events &amp; Photos</a>
+      <a href="#research" data-close-drawer>Research &amp; Reports</a>
+      <a href="#focus-areas" data-close-drawer>Mission &amp; Disciplines</a>
+      <a href="#about" data-close-drawer>Governance &amp; Team</a>
+      <a href="#updates" data-close-drawer>Email Updates</a>
+      <a id="mobile-luma" href="https://luma.com/mdsi" target="_blank" rel="noopener noreferrer">Upcoming Events (Luma) &rarr;</a>
+      <a id="mobile-linkedin" href="https://www.linkedin.com/company/joinmdsi" target="_blank" rel="noopener noreferrer">Follow on LinkedIn &rarr;</a>
+      <a href="/admin">Organizer Portal</a>
+    </nav>
+  </dialog>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+services:
+  mdsi:
+    build: .
+    container_name: mdsi-web
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 8080
+      HOST: 0.0.0.0
+      TRUST_PROXY: "1"
+      DATA_DIR: /app/data
+    volumes:
+      - ./data:/app/data
+    mem_limit: 384m
+    expose:
+      - "8080"
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: mdsi-caddy
+    restart: unless-stopped
+    depends_on:
+      - mdsi
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:-joinmdsi.org}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    mem_limit: 128m
+
+volumes:
+  caddy_data:
+  caddy_config:
