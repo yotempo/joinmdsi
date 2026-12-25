@@ -30,7 +30,28 @@ EOF
 fi
 
 echo "=== [2/5] Building & starting MDSI Docker container (127.0.0.1:8088) ==="
-docker compose -f docker-compose.shared.yml up -d --build
+if docker compose version >/dev/null 2>&1; then
+  docker compose -f docker-compose.shared.yml up -d --build
+elif command -v docker-compose >/dev/null 2>&1; then
+  docker-compose -f docker-compose.shared.yml up -d --build
+else
+  echo "Docker Compose plugin not found — using native docker build + docker run..."
+  docker build -t mdsi-web:latest "$APP_DIR"
+  docker rm -f mdsi-web >/dev/null 2>&1 || true
+  docker run -d \
+    --name mdsi-web \
+    --restart unless-stopped \
+    --env-file "$APP_DIR/.env" \
+    -e NODE_ENV=production \
+    -e PORT=8080 \
+    -e HOST=0.0.0.0 \
+    -e TRUST_PROXY=1 \
+    -e DATA_DIR=/app/data \
+    -p 127.0.0.1:8088:8080 \
+    -v "$APP_DIR/data:/app/data" \
+    --memory 512m \
+    mdsi-web:latest
+fi
 
 echo "=== [3/5] Waiting for MDSI health check ==="
 for i in $(seq 1 20); do
