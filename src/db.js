@@ -105,6 +105,7 @@ export function initDatabase() {
 
   seedDefaultSettings();
   seedInitialEventsIfEmpty();
+  migrateAug22RealPhotosIfNeeded();
   seedInitialPublicationsIfEmpty();
 }
 
@@ -274,16 +275,9 @@ Panelists highlighted the stark submission math: while an early FDA Q-Submission
       ],
       luma_url: 'https://luma.com/mdsi',
       linkedin_url: 'https://www.linkedin.com/company/joinmdsi',
-      attendee_count: 45,
+      attendee_count: 28,
       is_featured: 0,
-      photos: [
-        {
-          url: '/seed-media/event-panel.jpg',
-          thumb_url: '/seed-media/event-panel.jpg',
-          caption: 'Editorial visual placeholder for the Milpitas Inaugural Forum — replace with event photographs anytime in the Organizer Studio.',
-          alt_text: 'Medtech regulatory, quality, and product security fireside panel discussion.'
-        }
-      ]
+      photos: AUG22_REAL_PHOTOS
     }
   ];
 
@@ -329,6 +323,81 @@ Panelists highlighted the stark submission math: while an early FDA Q-Submission
     if (firstPhotoId) {
       setCover.run(firstPhotoId, eventId);
     }
+  }
+}
+
+const AUG22_REAL_PHOTOS = [
+  {
+    url: '/seed-media/forum-2026-08-22/01-inaugural-panel-why-it-matters-full.webp',
+    thumb_url: '/seed-media/forum-2026-08-22/01-inaugural-panel-why-it-matters-thumb.webp',
+    caption: 'Katie Bessette, George J. Marcel, and Immanuel Chavoya on the inaugural MDSI panel: "A single vulnerability can compromise patient safety, regulatory standing, and commercial viability."',
+    alt_text: 'Three medtech leaders seated on the MDSI Inaugural Forum panel in Milpitas under the Why It Matters slide.'
+  },
+  {
+    url: '/seed-media/forum-2026-08-22/02-forum-room-audience-full.webp',
+    thumb_url: '/seed-media/forum-2026-08-22/02-forum-room-audience-thumb.webp',
+    caption: 'Founding practitioners gathered at StellarTech in Milpitas for the Chatham House Rule fireside discussion.',
+    alt_text: 'Audience of medical device practitioners seated in red chairs listening to the three-person panel in Milpitas.'
+  },
+  {
+    url: '/seed-media/forum-2026-08-22/03-inaugural-class-group-full.webp',
+    thumb_url: '/seed-media/forum-2026-08-22/03-inaugural-class-group-thumb.webp',
+    caption: 'The MDSI Inaugural Class — regulatory, quality, and product security practitioners after the August 22 forum.',
+    alt_text: 'Group portrait of the MDSI Inaugural Forum attendees and panelists smiling together.'
+  },
+  {
+    url: '/seed-media/forum-2026-08-22/04-immanuel-george-opening-full.webp',
+    thumb_url: '/seed-media/forum-2026-08-22/04-immanuel-george-opening-thumb.webp',
+    caption: 'Immanuel Chavoya and George J. Marcel framing cross-functional product security and quality assurance trade-offs.',
+    alt_text: 'Immanuel Chavoya speaking with a handheld microphone beside George J. Marcel at the front of the room.'
+  },
+  {
+    url: '/seed-media/forum-2026-08-22/05-panel-dialogue-closeup-full.webp',
+    thumb_url: '/seed-media/forum-2026-08-22/05-panel-dialogue-closeup-thumb.webp',
+    caption: 'Candid dialogue on where Design History File handoffs and cybersecurity threat models intersect.',
+    alt_text: 'George J. Marcel and Immanuel Chavoya seated during the Milpitas fireside Q&A.'
+  },
+  {
+    url: '/seed-media/forum-2026-08-22/06-three-lenses-panel-full.webp',
+    thumb_url: '/seed-media/forum-2026-08-22/06-three-lenses-panel-thumb.webp',
+    caption: 'Examining AI/SaMD, QMSR, and postmarket CAPA decisions from Regulatory, Quality, and Product Security lenses.',
+    alt_text: 'George J. Marcel speaking while Katie Bessette and Immanuel Chavoya listen during the panel.'
+  },
+  {
+    url: '/seed-media/forum-2026-08-22/07-sbom-architecture-panel-full.webp',
+    thumb_url: '/seed-media/forum-2026-08-22/07-sbom-architecture-panel-thumb.webp',
+    caption: 'Unpacking software bills of materials (SBOMs) and third-party embedded component visibility across connected medical devices.',
+    alt_text: 'Panelists discussing embedded software components and SBOM traceability.'
+  },
+  {
+    url: '/seed-media/forum-2026-08-22/08-stellartech-venue-setup-full.webp',
+    thumb_url: '/seed-media/forum-2026-08-22/08-stellartech-venue-setup-thumb.webp',
+    caption: 'Preparing the forum space at StellarTech in Milpitas ahead of the August 22 Inaugural Forum.',
+    alt_text: 'Organizers setting up tables and seating inside the StellarTech venue before attendees arrived.'
+  }
+];
+
+function migrateAug22RealPhotosIfNeeded() {
+  const ev = db.prepare("SELECT id FROM events WHERE slug = 'mdsi-inaugural-forum-milpitas-aug-2026'").get();
+  if (!ev) return;
+  const placeholder = db
+    .prepare("SELECT id FROM event_photos WHERE event_id = ? AND url = '/seed-media/event-panel.jpg'")
+    .get(ev.id);
+  if (!placeholder) return;
+
+  const now = new Date().toISOString();
+  db.prepare('DELETE FROM event_photos WHERE event_id = ?').run(ev.id);
+  const insertPhoto = db.prepare(`
+    INSERT INTO event_photos (event_id, url, thumb_url, caption, alt_text, width, height, sort_order, created_at)
+    VALUES (?, ?, ?, ?, ?, 1600, 900, ?, ?)
+  `);
+  let firstId = null;
+  AUG22_REAL_PHOTOS.forEach((p, idx) => {
+    const res = insertPhoto.run(ev.id, p.url, p.thumb_url, p.caption, p.alt_text, idx, now);
+    if (idx === 0) firstId = Number(res.lastInsertRowid);
+  });
+  if (firstId) {
+    db.prepare('UPDATE events SET cover_photo_id = ?, updated_at = ? WHERE id = ?').run(firstId, now, ev.id);
   }
 }
 
