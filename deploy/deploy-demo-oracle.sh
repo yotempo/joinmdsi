@@ -32,10 +32,8 @@ fi
 echo "=== [2/5] Building & starting MDSI Docker container (127.0.0.1:8088) ==="
 if docker compose version >/dev/null 2>&1; then
   docker compose -f docker-compose.shared.yml up -d --build
-elif command -v docker-compose >/dev/null 2>&1; then
-  docker-compose -f docker-compose.shared.yml up -d --build
 else
-  echo "Docker Compose plugin not found — using native docker build + docker run..."
+  echo "Using native docker build + docker run (bypassing legacy docker-compose 1.29)..."
   docker build -t mdsi-web:latest "$APP_DIR"
   docker rm -f mdsi-web >/dev/null 2>&1 || true
   docker run -d \
